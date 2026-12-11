@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Notre site d'élevage — Correkt Sowers Sarl</title>
+<meta name="description" content="Visite du site de Correkt Sowers : écloserie, pré-grossissement, bassins de grossissement et traitement de l'eau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title-key="elevage.title">
+
+<!-- ============ SYMBOLES SVG (icones réutilisables) ============ -->
+<svg class="sr" aria-hidden="true">
+  <symbol id="i-goutte" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3s6 6.4 6 10.4A6 6 0 0 1 6 13.4C6 9.4 12 3 12 3Z"/>
+  </symbol>
+  <symbol id="i-bouclier" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3l7.5 3v5.6c0 4.3-3 7.7-7.5 9.4-4.5-1.7-7.5-5.1-7.5-9.4V6L12 3Zm-3 9l2.2 2.2L15.5 10"/>
+  </symbol>
+  <symbol id="i-bassin" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 8h18v11H3zM3 8l3-4h12l3 4M7 12.5c1.6-1.4 3.4-1.4 5 0s3.4 1.4 5 0"/>
+  </symbol>
+</svg>
+
+<!-- ============ EN-TÊTE (centralisé : js/header.js) ============ -->
+<div id="entete-site"></div>
+
+<main id="main">
+<section class="page" id="page-elevage">
+  <div class="section section--serre" style="background:var(--vert-profond);color:#eaf3e6">
+    <div class="wrap">
+      <h1 style="color:#fff" data-i18n="elevage.hero.h1">Notre site d'élevage.</h1>
+      <p class="lead" style="color:#c6dcc6;margin-top:14px" data-i18n="elevage.hero.p">Cinq zones séparées, un sens de circulation unique, de l'étang d'alimentation jusqu'au traitement de l'eau.</p>
+      <div class="heros__cta" style="margin-top:20px">
+        <a class="btn btn--accent" href="contact.html?sujet=2" data-i18n="elevage.hero.cta">Planifier une visite du site</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap duo" style="grid-template-columns:1.15fr .85fr">
+      <div class="plan">
+        <svg viewBox="0 0 700 540" aria-label="Plan du site d'élevage">
+          <rect width="700" height="540" fill="#dfeada"/>
+          <path d="M0 410c120-30 200 20 330-10s250-60 370-20v160H0z" fill="#cfe0c6"/>
+          <path d="M40 40h620v460H40z" fill="none" stroke="#9db995" stroke-dasharray="6 7"/>
+          <!-- zones -->
+          <g class="plan__pt" data-zone="etang">
+            <rect x="70" y="70" width="560" height="90" rx="10" fill="#2f7d8f"/>
+            <text x="350" y="122" text-anchor="middle" fill="#eefbfd" font-family="Archivo" font-size="19" font-weight="700">Étang</text>
+          </g>
+          <g class="plan__pt" data-zone="ecloserie">
+            <rect x="70" y="180" width="230" height="100" rx="10" fill="#1f6b32"/>
+            <text x="185" y="238" text-anchor="middle" fill="#eaf7e8" font-family="Archivo" font-size="19" font-weight="700">Écloserie</text>
+          </g>
+          <g class="plan__pt" data-zone="pregros">
+            <rect x="340" y="180" width="290" height="100" rx="10" fill="#3f9153"/>
+            <text x="485" y="238" text-anchor="middle" fill="#eefbfd" font-family="Archivo" font-size="19" font-weight="700">Pré-grossissement</text>
+          </g>
+          <g class="plan__pt" data-zone="bassins">
+            <rect x="70" y="300" width="290" height="170" rx="10" fill="#17505c"/>
+            <text x="215" y="380" text-anchor="middle" fill="#eefbfd" font-family="Archivo" font-size="19" font-weight="700">Bassins de</text>
+            <text x="215" y="404" text-anchor="middle" fill="#eefbfd" font-family="Archivo" font-size="19" font-weight="700">stockage</text>
+          </g>
+          <g class="plan__pt" data-zone="eau">
+            <rect x="400" y="300" width="230" height="170" rx="10" fill="#14401f"/>
+            <text x="515" y="380" text-anchor="middle" fill="#eaf7e8" font-family="Archivo" font-size="19" font-weight="700">Traitement</text>
+            <text x="515" y="404" text-anchor="middle" fill="#eaf7e8" font-family="Archivo" font-size="19" font-weight="700">de l'eau</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="zone-info" aria-live="polite">
+        <p class="fil" style="color:var(--vert)" data-i18n="elevage.zone.fil">ZONE SÉLECTIONNÉE</p>
+        <h2 id="zone-titre" style="font-size:1.5rem">Étang</h2>
+        <p id="zone-texte">Réserve d'eau douce en amont du site, qui alimente l'écloserie et les bassins. Elle sert aussi de zone tampon en cas de coupure d'approvisionnement et accueille quelques géniteurs en reproduction naturelle.</p>
+        <p style="font-size:.86rem;color:var(--texte-doux);margin:0" data-i18n="elevage.zone.hint">Touchez une zone du plan pour en savoir plus.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <h2 style="text-align:center" data-i18n="elevage.vue.h2">Vue d'ensemble du site</h2>
+      <p class="lead" style="text-align:center;margin:0 auto 30px;max-width:56ch" data-i18n="elevage.vue.lead">Trois espaces qui se succèdent, de l'arrivée de l'eau jusqu'à l'équipe qui fait tourner le site chaque jour.</p>
+
+      <div class="grille g3">
+        <article class="espece">
+          <div class="visuel"><img src="images/img (21).jpg" alt="Étang d'alimentation en eau du site"></div>
+          <div class="espece__corps">
+            <span class="meta" data-i18n="elevage.z1.m">Zone 1</span>
+            <h3 data-i18n="elevage.z1.h3">L'étang</h3>
+            <p data-i18n="elevage.z1.p">Réserve d'eau douce qui alimente tout le site et sert de zone tampon en cas de coupure.</p>
+          </div>
+        </article>
+        <article class="espece">
+          <div class="visuel"><img src="images/img (8).jpg" alt="Bâtiment de l'écloserie"></div>
+          <div class="espece__corps">
+            <span class="meta" data-i18n="elevage.z2.m">Zone 2</span>
+            <h3 data-i18n="elevage.z2.h3">L'écloserie</h3>
+            <p data-i18n="elevage.z2.p">Bâtiment fermé où naissent les alevins : bouteilles d'incubation et bacs de larves à 28 °C.</p>
+          </div>
+        </article>
+        <article class="espece">
+          <div class="visuel"><img src="images/img (13).jpg" alt="Bacs de pré-grossissement des alevins"></div>
+          <div class="espece__corps">
+            <span class="meta" data-i18n="elevage.z3.m">Zone 3</span>
+            <h3 data-i18n="elevage.z3.h3">Pré-grossissement</h3>
+            <p data-i18n="elevage.z3.p">Bacs couverts où les alevins passent au granulé avant leur transfert en bassin.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section--feuille">
+    <div class="wrap">
+      <div class="grille g3">
+        <article class="carte">
+          <svg class="carte__ico"><use href="#i-bouclier"/></svg>
+          <h3 data-i18n="elevage.inf1.h3">Biosécurité</h3>
+          <p data-i18n="elevage.inf1.p">Pédiluve à l'entrée, matériel dédié par zone et quarantaine systématique de tout poisson entrant sur le site.</p>
+        </article>
+        <article class="carte">
+          <svg class="carte__ico"><use href="#i-bassin"/></svg>
+          <h3 data-i18n="elevage.inf2.h3">Bassins de stockage</h3>
+          <p data-i18n="elevage.inf2.p">Cet étang en terre, d'une superficie de 200 m², a fait l'objet d'un curage afin d'améliorer ses conditions d'exploitation et de faciliter la gestion des stocks piscicoles.</p>
+        </article>
+        <article class="carte">
+          <svg class="carte__ico"><use href="#i-goutte"/></svg>
+          <h3 data-i18n="elevage.inf3.h3">Gestion de l'eau</h3>
+          <p data-i18n="elevage.inf3.p">Décantation, filtration et recirculation partielle. L'eau rejetée passe par un bassin planté avant de quitter le site.</p>
+        </article>
+      </div>
+
+      <div class="grille g2" style="margin-top:22px">
+        <div class="visuel visuel--large"><img src="images/img (90).jpg" alt="Équipe technique sur le site d'élevage"></div>
+        <div class="visuel visuel--large"><img src="images/img (58).jpg" alt="Site d'élevage Correkt Sowers vu du ciel"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section--profond">
+    <div class="wrap duo">
+      <div>
+        <h2 style="color:#fff" data-i18n="elevage.eq.h2">Une équipe sur le site tous les jours</h2>
+        <p data-i18n="elevage.eq.p">Techniciens aquacoles, responsable qualité de l'eau et équipe de récolte. Les visites d'éleveurs sont possibles sur rendez-vous, le mardi et le jeudi matin.</p>
+        <a class="btn btn--clair" href="contact.html?sujet=2" style="margin-top:8px" data-i18n="elevage.eq.cta">Demander une visite</a>
+      </div>
+      <div>
+        <div class="chiffres" style="grid-template-columns:1fr 1fr">
+          <div class="chiffre"><b data-i18n="elevage.st1.b">5</b><span data-i18n="elevage.st1.s">zones séparées</span></div>
+          <div class="chiffre"><b data-i18n="elevage.st2.b">+300 m³</b><span data-i18n="elevage.st2.s">par bassin de stockage</span></div>
+          <div class="chiffre"><b data-i18n="elevage.st3.b">2×/jour</b><span data-i18n="elevage.st3.s">contrôle de l'oxygène dissous</span></div>
+          <div class="chiffre"><b data-i18n="elevage.st4.b">100 %</b><span data-i18n="elevage.st4.s">des lots enregistrés</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ PIED DE PAGE (centralisé : js/footer.js) ============ -->
+<div id="pied-site"></div>
+<noscript><p style="text-align:center;padding:24px">Correkt Sowers Sarl · Yaoundé, Cameroun</p></noscript>
+
+<script src="js/jquery.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/cookies.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
